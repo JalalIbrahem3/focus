@@ -21,6 +21,7 @@
     <string name="perm_status_granted">مفعّل</string>
     <string name="perm_status_missing">غير مفعّل</string>
     <string name="perm_open_settings">فتح الإعدادات</string>
+    <string name="perm_app_info">معلومات التطبيق</string>
     <string name="perm_continue">متابعة</string>
 
     <!-- Home Screen -->
