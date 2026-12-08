@@ -53,6 +53,7 @@ class FocusService : Service() {
                 sessionStore.startSession(durationMinutes)
                 startForegroundWithType(buildNotification(formatRemaining(sessionStore.remainingMillis())))
                 dndController.enableFocusDnd()
+                NotifBlockerService.sweepActiveNotifications()
                 beginCountdownLoop()
                 return START_STICKY
             }
@@ -60,6 +61,7 @@ class FocusService : Service() {
                 startForegroundWithType(buildNotification(formatRemaining(sessionStore.remainingMillis())))
                 if (sessionStore.isSessionActive()) {
                     dndController.enableFocusDnd()
+                    NotifBlockerService.sweepActiveNotifications()
                     beginCountdownLoop()
                     return START_STICKY
                 } else {
