@@ -35,6 +35,7 @@ class FocusService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        isServiceRunning = true
         sessionStore = SessionStore(this)
         dndController = DndController(this)
         createNotificationChannel()
@@ -83,6 +84,7 @@ class FocusService : Service() {
     }
 
     override fun onDestroy() {
+        isServiceRunning = false
         timerJob?.cancel()
         serviceScope.cancel()
         super.onDestroy()
@@ -192,6 +194,9 @@ class FocusService : Service() {
         const val ACTION_STOP = "com.personal.hush.action.STOP"
         const val EXTRA_DURATION_MINUTES = "duration_minutes"
 
+        @Volatile
+        private var isServiceRunning = false
+
         private val _isSessionActive = MutableStateFlow(false)
         val isSessionActive: StateFlow<Boolean> = _isSessionActive.asStateFlow()
 
@@ -227,6 +232,7 @@ class FocusService : Service() {
                 return
             }
             syncFromStore(context)
+            if (isServiceRunning) return
             val intent = Intent(context, FocusService::class.java).apply {
                 action = ACTION_RESUME
             }
