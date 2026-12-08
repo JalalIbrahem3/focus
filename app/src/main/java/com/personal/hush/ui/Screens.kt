@@ -203,6 +203,7 @@ fun HomeScreen(
     var customInput by remember { mutableStateOf("") }
 
     val customMinutes = customInput.toIntOrNull()?.takeIf { it in 1..720 }
+    val hasValidDuration = customInput.isEmpty() || customMinutes != null
     val activeMinutes = customMinutes ?: selectedPreset
 
     Column(
@@ -300,6 +301,9 @@ fun HomeScreen(
         HushOutlinedButton(
             text = stringResource(R.string.home_start),
             onClick = { onStartSession(activeMinutes) },
+            enabled = hasValidDuration,
+            borderColor = if (hasValidDuration) HushColors.Accent else HushColors.Hairline,
+            textStyle = if (hasValidDuration) HushTypography.Label else HushTypography.LabelDim,
             modifier = Modifier.fillMaxWidth(),
         )
 

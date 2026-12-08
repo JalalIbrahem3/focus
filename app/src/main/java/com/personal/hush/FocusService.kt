@@ -50,8 +50,11 @@ class FocusService : Service() {
                 return START_NOT_STICKY
             }
             ACTION_START -> {
-                val durationMinutes = intent.getIntExtra(EXTRA_DURATION_MINUTES, DEFAULT_DURATION_MINUTES)
-                sessionStore.startSession(durationMinutes)
+                val alreadyStored = intent.getBooleanExtra(EXTRA_ALREADY_STORED, false)
+                if (!alreadyStored || !sessionStore.isSessionActive()) {
+                    val durationMinutes = intent.getIntExtra(EXTRA_DURATION_MINUTES, DEFAULT_DURATION_MINUTES)
+                    sessionStore.startSession(durationMinutes)
+                }
                 startForegroundWithType(buildNotification(formatRemaining(sessionStore.remainingMillis())))
                 dndController.enableFocusDnd()
                 NotifBlockerService.sweepActiveNotifications()
@@ -193,6 +196,7 @@ class FocusService : Service() {
         const val ACTION_RESUME = "com.personal.hush.action.RESUME"
         const val ACTION_STOP = "com.personal.hush.action.STOP"
         const val EXTRA_DURATION_MINUTES = "duration_minutes"
+        private const val EXTRA_ALREADY_STORED = "already_stored"
 
         @Volatile
         private var isServiceRunning = false
@@ -217,6 +221,7 @@ class FocusService : Service() {
             val intent = Intent(context, FocusService::class.java).apply {
                 action = ACTION_START
                 putExtra(EXTRA_DURATION_MINUTES, durationMinutes)
+                putExtra(EXTRA_ALREADY_STORED, true)
             }
             ContextCompat.startForegroundService(context, intent)
         }

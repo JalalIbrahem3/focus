@@ -161,6 +161,7 @@ fun HushOutlinedButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     borderColor: Color = HushColors.Accent,
     textStyle: TextStyle = HushTypography.Label,
 ) {
@@ -168,7 +169,7 @@ fun HushOutlinedButton(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .border(width = 1.dp, color = borderColor, shape = HushCornerShape)
-            .noRippleClickable(onClick = onClick)
+            .noRippleClickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 24.dp, vertical = 14.dp),
     ) {
         HushText(
