@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">Hush</string>
+
+    <!-- Accessibility & Foreground Service -->
+    <string name="accessibility_service_label">حماية التركيز</string>
+    <string name="accessibility_service_description">يعيدك إلى شاشة التركيز عند فتح تطبيق غير مسموح أثناء جلسة الدراسة.</string>
+    <string name="notif_channel_name">جلسة التركيز</string>
+    <string name="notif_channel_desc">إشعار مستمر أثناء تفعيل جلسة التركيز</string>
+    <string name="notif_session_title">جلسة التركيز نشطة</string>
+    <string name="notif_session_text">الوقت المتبقي: %1$s</string>
+
+    <!-- Permissions Screen -->
+    <string name="permissions_title">الأذونات المطلوبة</string>
+    <string name="permissions_subtitle">تعمل الجلسة محلياً بالكامل وتحتاج هذه الأذونات للعمل.</string>
+    <string name="perm_accessibility_note">تطبيق مثبّت خارج المتجر: افتح معلومات التطبيق، اضغط على النقاط الثلاث في الأعلى، ثم اختر السماح بالإعدادات المقيدة.</string>
+    <string name="perm_accessibility_title">إمكانية الوصول</string>
+    <string name="perm_notification_listener_title">الوصول إلى الإشعارات</string>
+    <string name="perm_dnd_title">عدم الإزعاج</string>
+    <string name="perm_overlay_title">الظهور فوق التطبيقات</string>
+    <string name="perm_post_notifications_title">إرسال الإشعارات</string>
+    <string name="perm_status_granted">مفعّل</string>
+    <string name="perm_status_missing">غير مفعّل</string>
+    <string name="perm_open_settings">فتح الإعدادات</string>
+    <string name="perm_continue">متابعة</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">هدوء</string>
+    <string name="home_subtitle">اختر مدة الجلسة</string>
+    <string name="home_duration_minutes">%1$d د</string>
+    <string name="home_custom_label">مدة مخصصة (بالدقائق)</string>
+    <string name="home_custom_placeholder">مثال: 50</string>
+    <string name="home_start">بدء الجلسة</string>
+    <string name="home_permissions_link">مراجعة الأذونات</string>
+
+    <!-- FocusHub Screen -->
+    <string name="hub_session_label">في حالة تركيز</string>
+    <string name="hub_allowed_apps_title">التطبيقات المتاحة</string>
+    <string name="app_phone">الهاتف</string>
+    <string name="app_messages">الرسائل</string>
+    <string name="app_claude">Claude</string>
+    <string name="app_gemini">Gemini</string>
+    <string name="app_chatgpt">ChatGPT</string>
+    <string name="app_clock">الساعة</string>
+    <string name="app_gallery">الاستوديو</string>
+    <string name="app_camera">الكاميرا</string>
+
+    <!-- Hidden End Flow -->
+    <string name="end_confirm_title">إنهاء الجلسة</string>
+    <string name="end_confirm_subtitle">انتظر انتهاء العد التنازلي للتأكيد</string>
+    <string name="end_confirm_button">إنهاء الجلسة</string>
+    <string name="end_confirm_back">العودة إلى التركيز</string>
+</resources>
